@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Example 5</title>
+    <meta name="theme-color" content="#242424" />
+    <link rel="stylesheet" href="css/modern_normalize.css" />
+    <link rel="stylesheet" href="css/html5bp.css" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+
+  <body>
+    <nav class="demo-controls" aria-label="Demo controls">
+      <a class="control-btn control-back" href="index.html" aria-label="Back to examples">← Back</a>
+      <span class="step-counter" id="step-counter">Step 0 / 0</span>
+      <button class="control-btn control-next" id="btn-next" type="button" aria-label="Next step" title="Next step">→</button>
+    </nav>
+
+    <main class="container">
+      <section id="code-column" class="column">
+        <h2>Python Thread</h2>
+        <hr class="separator" />
+        <pre id="code-main" class="main-code-block">
+<code><span id="main-line-1">import asyncio</span>
+<span id="main-line-2">import time</span>
+
+
+<span id="main-line-3">async def fetch_data(param):</span>
+    print(f"Do something with {param}...")
+    time.sleep(param)
+    print(f"Done with {param}")
+    return f"Result of {param}"
+  
+  
+<span id="main-line-4">async def main():</span>
+    task1 = asyncio.create_task(fetch_data(1))
+    task2 = asyncio.create_task(fetch_data(2))
+    result1 = await task1
+    print("Task 1 fully completed")
+    result2 = await task2
+    print("Task 2 fully completed")
+    return [result1, result2]
+  
+  
+<span id="main-line-5">results = asyncio.run(main())</span>
+<span id="main-line-6">print(results)</span></code></pre>
+
+        <pre id="code-output" class="main-code-block"><code>Output:
+<span id="output-line-1"></span>
+<span id="output-line-2"></span>
+<span id="output-line-3"></span>
+<span id="output-line-4"></span>
+<span id="output-line-5"></span>
+<span id="output-line-6"></span>
+<span id="output-line-7"></span>
+</code></pre>
+      </section>
+
+      <section id="loop-column" class="column">
+        <h2>Event Loop</h2>
+        <hr class="separator" />
+      </section>
+
+      <section id="io-column" class="column">
+        <h2>Background I/O</h2>
+        <hr class="separator" />
+      </section>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="js/example_5.js"></script>
+  </body>
+</html>
